@@ -3,5 +3,5 @@
 .RData
 .Ruserdata
 
-# Ignore DB1C
-db1c_june_2026.csv
+# Ignore all original data files
+original_data/*
