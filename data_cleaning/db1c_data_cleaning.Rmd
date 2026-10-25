@@ -1,0 +1,34 @@
+---
+title: "DB1C Data Cleaning"
+author: "Kin, Arjun"
+date: "2026-10-25"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE,
+  message = FALSE)
+
+# Use here to get file directory
+library(here)
+
+# Use data.table for more efficient file loading
+library(data.table)
+
+# Use tidyr to drop rows with any value being NA
+library(tidyr)
+
+# Use dplyr to subset and clean the data
+library(dplyr)
+
+# Use ggplot2 to create the visualizations
+library(ggplot2)
+```
+
+## R Markdown
+
+```{r test}
+var_1 <- 3 + 5
+```
+
+The result is `r var_1`

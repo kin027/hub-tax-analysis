@@ -16,9 +16,11 @@
 
 ## Libraries Used
 
-- ggplot2 (to create the data visualizations)
+- tidyr (to clean the data)
 
-- dplyr (to clean the data)
+- dplyr (to manipulate the data)
+
+- ggplot2 (to create the data visualizations)
 
 ## Data Sources
 
