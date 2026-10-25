@@ -4,5 +4,5 @@
 .Ruserdata
 .DS_Store
 
-# Ignore all original data files
-original_data/*
+# Ignore DB1C file
+raw_data/DB1C*.csv
