@@ -23,7 +23,6 @@ db1c_df <- fread(here("raw_data", "DB1C.MARKET.202606.16SEP2026.csv"), select = 
 # Subset data
 db1c_df <- db1c_df %>%
   filter(SchFlMonth == 6) %>%
-  filter(OpCarrier == "DL") %>%
   filter(MktCoupons == 1)
 
 # --- CLEAN DATA ---
@@ -37,8 +36,8 @@ db1c_df <- db1c_df %>%
   mutate(
     PurchaseWindowGroup = factor(
       PurchaseWindowGroup,
-      levels = c("21AP", "2290", "91UP"),
-      labels = c("≤21 days", "22-90 days", "≥91 days")
+      levels = c("91UP", "2290", "21AP"),
+      labels = c("≥91 days", "22-90 days", "≤21 days")
     )
   )
 
