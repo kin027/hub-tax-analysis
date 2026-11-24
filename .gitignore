@@ -4,5 +4,9 @@
 .Ruserdata
 .DS_Store
 
-# Ignore DB1C file
-raw_data/DB1C*.csv
+# Ignore contents in raw_data and processed_data folders
+raw_data/*
+processed_data/*
+
+# Ignore data cleaning folder
+data_cleaning
