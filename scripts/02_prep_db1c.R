@@ -53,7 +53,9 @@ db1c_prepped_df <- db1c_df %>%
     .groups = "drop"
   ) %>%
   # Keep only rows with at least 10 records to mitigate wild single ticket noise
-  filter(records_count >= 10)
+  filter(records_count >= 10) %>%
+  # Drop records_count column
+  select(-records_count)
 
 # Save db1c_prepped_df into a .rds file in processed_data folder
 saveRDS(db1c_prepped_df, file = here(
