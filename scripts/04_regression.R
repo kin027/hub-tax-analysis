@@ -12,8 +12,8 @@ final_data_df <- readRDS(here("processed_data", "final_data.rds"))
 # Choose
 
 # Procedure: t test for slope
-# H_0: beta = 0
-# H_A: beta is not 0
+# H_0: beta_1 = 0
+# H_A: beta_1 =/= 0
 
 # Check
 
