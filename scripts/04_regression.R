@@ -9,31 +9,6 @@ final_data_df <- readRDS(here("processed_data", "final_data.rds"))
 
 # ---- RUN REGRESSION ----
 
-# Choose
-
-# Procedure: t test for slope
-# H_0: beta_1 = 0
-# H_A: beta_1 =/= 0
-
-# Check
-
-# Linear outcome in the predictors (Residuals vs. Fitted): Red line pretty much
-# sits on 0.0 (except for at the end, but no concerning pattern there). Yes
-
-# Independent errors (structural check): Same route may appear up to 3 times,
-# once per purchase window group, so not strictly independent. Proceed with
-# caution
-
-# Normally distributed errors (Q-Q Residuals): Points almost perfectly hug
-# diagonal line, n = 2708, so CLT applies. Yes
-
-# Equal SD (Scale-Location): Red line is roughly horizontal and cloud of points
-# does not form a pattern. Yes
-
-# Random sample: DB1C is a 40% random sample of tickets. Yes
-
-# Calculate
-
 m <- lm(
   log_median_fare ~ max_dl_departing_seat_share +
     purchase_window_group +
@@ -48,20 +23,21 @@ results <- summary(m)
 ci <- confint(m, level = 0.95)
 
 # Extract specific values
-max_dl_departing_seat_share_est <-
-  results$coefficients["max_dl_departing_seat_share", "Estimate"]
+PCT_CHANGE <- 0.01
 
-max_dl_departing_seat_share_p_value <-
+beta_1_est <-
+  (exp(results$coefficients["max_dl_departing_seat_share", "Estimate"] *
+    PCT_CHANGE) - 1) * 100
+
+beta_1_p_value <-
   results$coefficients["max_dl_departing_seat_share", "Pr(>|t|)"]
 
-max_dl_departing_seat_share_95_ci <- ci["max_dl_departing_seat_share", ]
+beta_1_95_ci <- (exp(ci["max_dl_departing_seat_share", ] * PCT_CHANGE) - 1) *
+  100
 
-intercept_est <- results$coefficients["(Intercept)", "Estimate"]
+intercept_est <- exp(results$coefficients["(Intercept)", "Estimate"])
 
-intercept_p_value <-
-  results$coefficients["(Intercept)", "Pr(>|t|)"]
-
-intercept_95_ci <- ci["(Intercept)", ]
+intercept_95_ci <- exp(ci["(Intercept)", ])
 
 # Conclude
 
